@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<title>Orçamentos &amp; OS — Eletricista</title>
+<meta name="description" content="Sistema de orçamento e ordem de serviço para eletricistas autônomos." />
+<meta name="theme-color" content="#1B2A34" />
+
+<link rel="manifest" href="./manifest.json" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Orçamentos" />
+
+<!-- Tailwind (compilador via CDN, necessário fora do ambiente do Claude) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Mapa de módulos: resolve os imports usados no app.jsx -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+    "lucide-react": "https://esm.sh/lucide-react@0.383.0?external=react"
+  }
+}
+</script>
+
+<!-- Babel (transforma o JSX diretamente no navegador) -->
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+<style>
+  html, body { margin: 0; padding: 0; background: #F7F5F0; }
+  #boot-loading {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px; font-family: system-ui, sans-serif; color: #6b7480;
+  }
+  .boot-spinner {
+    width: 28px; height: 28px; border: 3px solid #e4e1d8; border-top-color: #B5651D;
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div id="root">
+    <div id="boot-loading">
+      <div class="boot-spinner"></div>
+      <span>Carregando sistema…</span>
+    </div>
+  </div>
+
+  <script type="text/babel" data-type="module" data-presets="react" src="./app.jsx"></script>
+</body>
+</html>
